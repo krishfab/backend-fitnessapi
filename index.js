@@ -19,12 +19,12 @@ const corsOptions = {
         'http://localhost:3000',
         'http://localhost:8000'
     ],
-    
-        credentials: true,
-        optionsSuccessStatus:200
-}
+    credentials: true,
+    optionsSuccessStatus: 200
+};
 
-app.use(cors());
+app.use(cors(corsOptions));
+app.use(express.json());
 
 mongoose.connect(process.env.MONGODB_STRING);
 mongoose.connection.once("open", () => console.log("Now connected to MongoDB Atlas."));
