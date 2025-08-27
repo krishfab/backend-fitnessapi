@@ -10,7 +10,7 @@ require("dotenv").config();
 
 
 const app = express();
-app.use(express.json());
+
 
 const corsOptions = {
     origin: [
@@ -23,7 +23,7 @@ const corsOptions = {
     optionsSuccessStatus: 200
 };
 
-app.use(cors(corsOptions));
+app.use(cors());
 app.use(express.json());
 
 mongoose.connect(process.env.MONGODB_STRING);
